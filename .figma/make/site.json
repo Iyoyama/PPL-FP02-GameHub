@@ -1,0 +1,12 @@
+{
+  "description": "Shop and explore games, manage purchases and reviews, and track your library in a digital storefront for gamers, with admin tools to manage the store.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "GameHub — Digital Game Store",
+  "language": "id"
+}

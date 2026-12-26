@@ -1,0 +1,91 @@
+const daysAgo = (n) => new Date(Date.now() - n * 86_400_000).toISOString()
+
+export const DEMO_ACCOUNTS = {
+  customer: { identifier: 'customer01', password: 'customer123' },
+  admin: { identifier: 'admin', password: 'admin123' },
+}
+
+export const users = [
+  {
+    id: 'u-admin',
+    username: 'admin',
+    email: 'admin@gamehub.id',
+    password: 'admin123',
+    role: 'Administrator',
+    status: 'Active',
+    avatar: 'preset:ember',
+    joinedAt: daysAgo(420),
+  },
+  {
+    id: 'u-001',
+    username: 'customer01',
+    email: 'customer@gamehub.id',
+    password: 'customer123',
+    role: 'Customer',
+    status: 'Active',
+    avatar: 'preset:aurora',
+    joinedAt: daysAgo(210),
+  },
+  {
+    id: 'u-002',
+    username: 'rizky.pratama',
+    email: 'rizky.pratama@mail.id',
+    password: 'rizky123',
+    role: 'Customer',
+    status: 'Active',
+    avatar: 'preset:ocean',
+    joinedAt: daysAgo(190),
+  },
+  {
+    id: 'u-003',
+    username: 'nadia.putri',
+    email: 'nadia.putri@mail.id',
+    password: 'nadia123',
+    role: 'Customer',
+    status: 'Active',
+    avatar: 'preset:orchid',
+    joinedAt: daysAgo(176),
+  },
+  {
+    id: 'u-004',
+    username: 'bagas.wirawan',
+    email: 'bagas.w@mail.id',
+    password: 'bagas123',
+    role: 'Customer',
+    status: 'Active',
+    avatar: 'preset:forest',
+    joinedAt: daysAgo(160),
+  },
+  {
+    id: 'u-005',
+    username: 'sinta.ayu',
+    email: 'sinta.ayu@mail.id',
+    password: 'sinta123',
+    role: 'Customer',
+    status: 'Suspended',
+    avatar: 'preset:sunset',
+    joinedAt: daysAgo(120),
+  },
+  {
+    id: 'u-006',
+    username: 'dimas.arya',
+    email: 'dimas.arya@mail.id',
+    password: 'dimas123',
+    role: 'Customer',
+    status: 'Active',
+    avatar: 'preset:slate',
+    joinedAt: daysAgo(150),
+  },
+  {
+    id: 'u-007',
+    username: 'ayu.lestari',
+    email: 'ayu.lestari@mail.id',
+    password: 'ayu12345',
+    role: 'Customer',
+    status: 'Active',
+    avatar: 'preset:aurora',
+    joinedAt: daysAgo(140),
+  },
+]
+
+export default users
