@@ -1,4 +1,4 @@
-import { BrowserRouter } from 'react-router-dom'
+import { HashRouter } from 'react-router-dom'
 import AuthProvider from './context/AuthContext'
 import StoreProvider from './context/StoreContext'
 import ToastProvider from './context/ToastContext'
@@ -11,7 +11,7 @@ const basename = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '') || '/'
 export default function App() {
   return (
     // Synchronous navigation keeps route guards in step with auth state (e.g. logout → "/").
-    <BrowserRouter basename={basename} useTransitions={false}>
+    <HashRouter basename={basename} useTransitions={false}>
       <ToastProvider>
         <AuthProvider>
           <StoreProvider>
@@ -21,6 +21,6 @@ export default function App() {
           </StoreProvider>
         </AuthProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
