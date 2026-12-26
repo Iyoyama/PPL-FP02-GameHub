@@ -6,12 +6,10 @@ import ToastViewport from './components/common/Toast'
 import AppRoutes from './routes/AppRoutes'
 import ScrollManager from './routes/ScrollManager'
 
-const basename = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '') || '/'
-
 export default function App() {
   return (
     // Synchronous navigation keeps route guards in step with auth state (e.g. logout → "/").
-    <HashRouter basename={basename} useTransitions={false}>
+    <HashRouter useTransitions={false}>
       <ToastProvider>
         <AuthProvider>
           <StoreProvider>
