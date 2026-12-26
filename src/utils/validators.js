@@ -12,7 +12,7 @@ export function isValidEmail(value) {
 export function isValidUrlOrPath(value) {
   const v = String(value || '').trim()
   if (!v) return false
-  if (v.startsWith('/')) return true
+  if (v.startsWith('/') || v.startsWith('./') || /^(?:images|icons)\//.test(v)) return true
   try {
     const url = new URL(v)
     return url.protocol === 'http:' || url.protocol === 'https:'

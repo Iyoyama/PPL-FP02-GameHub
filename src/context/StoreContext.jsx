@@ -5,6 +5,7 @@ import seedGames from '../data/games'
 import seedCategories from '../data/categories'
 import seedTransactions from '../data/transactions'
 import seedReviews from '../data/reviews'
+import asset from '../utils/assets'
 import { validateRating } from '../utils/validators'
 
 export const StoreContext = createContext(null)
@@ -24,15 +25,37 @@ const slugify = (text) =>
 
 const now = () => new Date().toISOString()
 
+const normalizeGame = (game) =>
+  game
+    ? {
+        ...game,
+        cover: asset(game.cover),
+        screenshots: Array.isArray(game.screenshots) ? game.screenshots.map((s) => asset(s)).filter(Boolean) : [],
+      }
+    : game
+
+const normalizeTransaction = (txn) =>
+  txn
+    ? {
+        ...txn,
+        items: Array.isArray(txn.items)
+          ? txn.items.map((it) => ({ ...it, cover: asset(it.cover) }))
+          : [],
+      }
+    : txn
+
 export default function StoreProvider({ children }) {
   const { currentUser } = useAuth()
   const isAdmin = currentUser?.role === 'Administrator'
 
-  const [games, setGames] = useLocalStorage('games', seedGames)
+  const [rawGames, setGames] = useLocalStorage('games', seedGames)
   const [categories, setCategories] = useLocalStorage('categories', seedCategories)
-  const [transactions, setTransactions] = useLocalStorage('transactions', seedTransactions)
+  const [rawTransactions, setTransactions] = useLocalStorage('transactions', seedTransactions)
   const [reviews, setReviews] = useLocalStorage('reviews', seedReviews)
   const [carts, setCarts] = useLocalStorage('carts', {})
+
+  const games = useMemo(() => rawGames.map(normalizeGame), [rawGames])
+  const transactions = useMemo(() => rawTransactions.map(normalizeTransaction), [rawTransactions])
 
   const gameMap = useMemo(() => new Map(games.map((g) => [g.id, g])), [games])
   const categoryMap = useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories])
@@ -279,7 +302,7 @@ export default function StoreProvider({ children }) {
       let id = base
       let n = 2
       while (gameMap.has(id)) id = `${base}-${n++}`
-      const game = {
+      const game = normalizeGame({
         featured: false,
         sales: 0,
         publisher: data.developer,
@@ -292,7 +315,7 @@ export default function StoreProvider({ children }) {
         ...data,
         id,
         createdAt: now(),
-      }
+      })
       setGames((list) => [game, ...list])
       return { ok: true, game }
     },
@@ -302,7 +325,7 @@ export default function StoreProvider({ children }) {
   const updateGame = useCallback(
     (id, data) => {
       if (!isAdmin) return { ok: false }
-      setGames((list) => list.map((g) => (g.id === id ? { ...g, ...data, id } : g)))
+      setGames((list) => list.map((g) => (g.id === id ? normalizeGame({ ...g, ...data, id }) : g)))
       return { ok: true }
     },
     [isAdmin, setGames],

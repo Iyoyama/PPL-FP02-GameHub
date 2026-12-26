@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import asset from '../../utils/assets'
 import { getPreset } from '../../utils/avatars'
 import cn from '../../utils/cn'
 
@@ -11,7 +12,7 @@ export default function Avatar({ value, name = '', size = 36, className }) {
   if (value && !preset && !broken) {
     return (
       <img
-        src={value}
+        src={asset(value)}
         alt={name}
         onError={() => setBroken(true)}
         style={style}

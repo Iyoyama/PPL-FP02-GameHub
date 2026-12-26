@@ -8,12 +8,17 @@ import siteConfiguration from './.figma/make/site.json'
 
 
 // Vite config — https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  const githubRepoName = process.env.GITHUB_REPOSITORY?.split('/')[1]
+  const defaultBase =
+    command === 'build' && (process.env.GITHUB_ACTIONS === 'true' || process.env.GITHUB_PAGES === 'true') && githubRepoName
+      ? `/${githubRepoName}/`
+      : '/'
 
   return {
-    base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
+    base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL.replace(/\/+$/, '')}/` : defaultBase,
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,

@@ -1,2 +1,11 @@
-# AgentPlat packages this default favicon directly from source without LFS hydration.
+# Store static public web assets directly in Git instead of Git LFS pointers
+# so GitHub Pages, forks, and archive downloads always serve real image binaries.
 favicon.png -filter -diff -merge -text
+*.png       -filter -diff -merge -text
+*.jpg       -filter -diff -merge -text
+*.jpeg      -filter -diff -merge -text
+*.gif       -filter -diff -merge -text
+*.webp      -filter -diff -merge -text
+*.avif      -filter -diff -merge -text
+*.ico       -filter -diff -merge -text
+*.svg       -filter -diff -merge -text

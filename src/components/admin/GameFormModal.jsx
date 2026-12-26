@@ -6,6 +6,7 @@ import Input from '../common/Input'
 import Switch from '../common/Switch'
 import SegmentedControl from '../common/SegmentedControl'
 import { useStore } from '../../context/StoreContext'
+import asset from '../../utils/assets'
 import { validateGame, hasErrors, isValidUrlOrPath } from '../../utils/validators'
 import cn from '../../utils/cn'
 
@@ -235,7 +236,7 @@ function GameForm({ game, onSubmit, onCancel }) {
             {form.screenshots.map((s, i) => (
               <div key={i} className="flex items-center gap-2.5">
                 <div className="aspect-video w-16 shrink-0 overflow-hidden rounded-lg bg-white/[0.04] ring-1 ring-white/10">
-                  {isValidUrlOrPath(s) && <img src={s} alt="" className="h-full w-full object-cover" />}
+                  {isValidUrlOrPath(s) && <img src={asset(s)} alt="" className="h-full w-full object-cover" />}
                 </div>
                 <Input
                   className="flex-1"
@@ -320,7 +321,7 @@ function Preview({ src, label }) {
     <div>
       <p className="mb-1.5 text-[13px] font-medium text-white/80">{label}</p>
       <div className="grid aspect-video place-items-center overflow-hidden rounded-xl bg-white/[0.04] ring-1 ring-white/10">
-        {valid ? <img src={src} alt="" className="h-full w-full object-cover" /> : <ImagePlus className="size-6 text-white/25" />}
+        {valid ? <img src={asset(src)} alt="" className="h-full w-full object-cover" /> : <ImagePlus className="size-6 text-white/25" />}
       </div>
     </div>
   )

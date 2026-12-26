@@ -38,6 +38,23 @@ jobs:
       - name: Build
         run: npm run build -- --base=/PPL-FP02-GameHub/
 
+      - name: Verify image assets
+        run: |
+          count=0
+          for img in dist/images/games/*.jpg; do
+            [ -f "$img" ] || continue
+            count=$((count + 1))
+            if head -c 40 "$img" | grep -q "git-lfs.github.com"; then
+              echo "::error file=$img::Image is an unhydrated Git LFS pointer"
+              exit 1
+            fi
+          done
+          if [ "$count" -eq 0 ]; then
+            echo "::error::No game images found in dist/images/games/"
+            exit 1
+          fi
+          echo "Verified $count binary image assets in dist/images/games/"
+
       - name: Disable Jekyll
         run: touch dist/.nojekyll
 

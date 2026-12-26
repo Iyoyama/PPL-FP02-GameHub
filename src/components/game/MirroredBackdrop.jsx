@@ -1,3 +1,4 @@
+import asset from '../../utils/assets'
 import cn from '../../utils/cn'
 
 /**
@@ -18,7 +19,7 @@ export default function MirroredBackdrop({ games, activeIndex }) {
               'absolute inset-0 bg-cover bg-center transition-opacity duration-[1400ms] ease-out',
               i === activeIndex ? 'opacity-100' : 'opacity-0',
             )}
-            style={{ backgroundImage: `url(${g.cover})`, transform: 'scaleX(-1) scale(1.35)' }}
+            style={{ backgroundImage: `url("${asset(g.cover)}")`, transform: 'scaleX(-1) scale(1.35)' }}
           />
         ))}
       </div>
